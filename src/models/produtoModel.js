@@ -18,8 +18,25 @@ const produtoModel = {
         throw error; // passa o erro para o controller tratar
     }
      
-   }
+   }, 
 
+   inserirProduto: async (nomeProduto, precoProduto)=>{
+        try {
+            
+         const pool = await getConnection(); 
+
+         let sql = 'INSERT INTO Produtos (nome, preco) VALUES (@nomeProduto, @precoProduto)';
+
+         await pool.request()
+         .input('nomeProduto', sql.VarChar(100), nomeProduto)
+         .input('precoProduto', sql.Decimal(10,2), precoProduto)
+         .query(querysql);
+       
+        } catch (error) {
+            console.error('erro ao inserir produto:', error);
+            throw error; // passa o erro para o controller tratar
+        }
     }
+}
 
 module.exports = {produtoModel}
